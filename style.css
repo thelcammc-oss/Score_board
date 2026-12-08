@@ -131,3 +131,45 @@ footer { padding: 22px 16px; color: #69768a; font-size: 12px; text-align: center
   .section-heading { align-items: flex-start; flex-direction: column; }
   .login-card { padding: 27px 23px; }
 }
+
+/* Student dashboard polish and gentle motion */
+@keyframes dashboardRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroGlow {
+  0%, 100% { opacity: .5; transform: scale(.96); }
+  50% { opacity: .9; transform: scale(1.04); }
+}
+.hero { animation: dashboardRise .55s ease-out both; }
+.hero::after { animation: heroGlow 7s ease-in-out infinite; }
+.stats .stat { animation: dashboardRise .5s ease-out both; }
+.stats .stat:nth-child(2) { animation-delay: .08s; }
+.stats .stat:nth-child(3) { animation-delay: .16s; }
+.house-card { animation: dashboardRise .48s ease-out both; }
+.house-card:nth-child(2) { animation-delay: .06s; }
+.house-card:nth-child(3) { animation-delay: .12s; }
+.house-card:nth-child(4) { animation-delay: .18s; }
+.house-card::before { content: ""; width: 38px; height: 4px; margin: -19px 0 3px; border-radius: 8px; background: currentColor; opacity: .16; }
+.house-0 { color: #826200; }
+.house-1 { color: #1856a6; }
+.house-2 { color: #a62d32; }
+.house-3 { color: #197247; }
+.house-card strong { color: var(--navy); }
+.panel { animation: dashboardRise .55s ease-out both; }
+.panel h2 { display: flex; align-items: center; gap: 10px; }
+.panel h2::before { content: ""; width: 5px; height: 22px; border-radius: 4px; background: var(--gold); }
+#houseDetails { scroll-margin-top: 20px; }
+.house-card:active { transform: translateY(-1px) scale(.99); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* JavaScript-driven dashboard animation states */
+.stats .stat, .house-card, .panel { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease, box-shadow .18s ease; }
+.stats .stat.is-visible, .house-card.is-visible, .panel.is-visible { opacity: 1; transform: translateY(0); }
+.house-card.is-selected { box-shadow: 0 0 0 3px #f4bd184d, 0 14px 28px #10213f18; }
+.house-details-updated { animation: dashboardRise .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .stats .stat, .house-card, .panel, .house-details-updated { opacity: 1; transform: none; animation: none !important; transition: none !important; }
+}
